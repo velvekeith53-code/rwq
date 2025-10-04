@@ -1,0 +1,361 @@
+/* 酒店RWA资产页面样式 */
+.hotel-rwa-page {
+  min-height: 100vh;
+  padding-top: 100px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 容器样式 */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 英雄区域 */
+.asset-hero {
+  background: linear-gradient(135deg, 
+    rgba(65, 105, 225, 0.1), 
+    rgba(70, 130, 180, 0.05)
+  );
+  padding: 80px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.asset-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(70, 130, 180, 0.2), transparent 70%);
+  animation: hotel-pulse 4s ease-in-out infinite;
+}
+
+@keyframes hotel-pulse {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.3; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  color: #4682B4;
+  margin-bottom: 20px;
+  text-shadow: 0 0 20px rgba(70, 130, 180, 0.5);
+  font-weight: 300;
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  color: #e0e0e0;
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  color: #4682B4;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 1rem;
+  color: #b0b0b0;
+}
+
+/* 资产详情区域 */
+.asset-details {
+  padding: 80px 0;
+  background: rgba(10, 10, 20, 0.8);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.detail-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 40px 30px;
+  border-radius: 15px;
+  border: 1px solid rgba(70, 130, 180, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.detail-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  border-color: rgba(70, 130, 180, 0.6);
+}
+
+.detail-title {
+  font-size: 1.8rem;
+  color: #4682B4;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.detail-content {
+  color: #d0d0d0;
+  line-height: 1.8;
+}
+
+.detail-content p {
+  margin-bottom: 10px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.detail-content p::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #4682B4;
+}
+
+/* 投资区域 */
+.investment-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(20, 20, 40, 0.8));
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #4682B4;
+  margin-bottom: 40px;
+  text-shadow: 0 0 10px rgba(70, 130, 180, 0.5);
+}
+
+.investment-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 40px;
+  border: 1px solid rgba(70, 130, 180, 0.3);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.investment-info {
+  margin-bottom: 30px;
+}
+
+.price-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 15px;
+  background: rgba(70, 130, 180, 0.1);
+  border-radius: 8px;
+}
+
+.price-label {
+  color: #e0e0e0;
+  font-size: 1.1rem;
+}
+
+.price-value {
+  color: #4682B4;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.min-invest {
+  text-align: center;
+  color: #b0b0b0;
+  font-size: 0.9rem;
+}
+
+.investment-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.quantity-control label {
+  color: #e0e0e0;
+  font-size: 1.1rem;
+  min-width: 100px;
+}
+
+.quantity-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(70, 130, 180, 0.5);
+  background: rgba(70, 130, 180, 0.1);
+  color: #4682B4;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.quantity-btn:hover {
+  background: rgba(70, 130, 180, 0.2);
+  transform: scale(1.1);
+}
+
+.quantity-input input {
+  width: 80px;
+  height: 40px;
+  border: 1px solid rgba(70, 130, 180, 0.5);
+  background: rgba(0, 0, 0, 0.3);
+  color: #e0e0e0;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.total-amount {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #e0e0e0;
+  padding: 15px;
+  background: rgba(70, 130, 180, 0.1);
+  border-radius: 8px;
+}
+
+.amount {
+  color: #4682B4;
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+.invest-btn {
+  padding: 15px 30px;
+  background: #4682B4;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.invest-btn:hover {
+  background: #5a8fc9;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(70, 130, 180, 0.4);
+}
+
+/* 风险提示区域 */
+.risk-notice {
+  padding: 40px 0;
+  background: rgba(139, 0, 0, 0.1);
+  border-top: 1px solid rgba(139, 0, 0, 0.3);
+}
+
+.risk-title {
+  text-align: center;
+  color: #ff6b6b;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.risk-content {
+  text-align: center;
+  color: #d0d0d0;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .hero-stats {
+    gap: 30px;
+  }
+  
+  .stat-value {
+    font-size: 2rem;
+  }
+  
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .investment-card {
+    padding: 30px 20px;
+    margin: 0 20px;
+  }
+  
+  .quantity-control {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .quantity-control label {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .hero-stats {
+    gap: 20px;
+  }
+  
+  .stat-value {
+    font-size: 1.8rem;
+  }
+  
+  .detail-card {
+    padding: 30px 20px;
+  }
+}

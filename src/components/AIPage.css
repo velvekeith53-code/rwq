@@ -1,0 +1,362 @@
+/* AI策略页面样式 */
+.ai-page {
+  min-height: 100vh;
+  padding-top: 100px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 容器样式 */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 英雄区域 */
+.ai-hero {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(20, 20, 40, 0.9));
+  padding: 80px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.1), transparent 70%);
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+.ai-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.ai-hero-title {
+  font-size: 3.5rem;
+  color: var(--primary-gold);
+  margin-bottom: 20px;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+  font-weight: 300;
+}
+
+.ai-hero-subtitle {
+  font-size: 1.3rem;
+  color: #e0e0e0;
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.ai-hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  color: var(--primary-gold);
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 1rem;
+  color: #b0b0b0;
+}
+
+/* 特性区域 */
+.ai-features {
+  padding: 100px 0;
+  background: rgba(10, 10, 20, 0.8);
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--primary-gold);
+  margin-bottom: 60px;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 40px 30px;
+  border-radius: 15px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+.feature-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.feature-title {
+  font-size: 1.5rem;
+  color: var(--primary-gold);
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.feature-desc {
+  color: #d0d0d0;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+/* 流程区域 */
+.ai-process {
+  padding: 100px 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(20, 20, 40, 0.8));
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.process-step {
+  text-align: center;
+  position: relative;
+}
+
+.process-step::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: calc(100% - 80px);
+  background: linear-gradient(to bottom, transparent, var(--primary-gold), transparent);
+  opacity: 0.3;
+}
+
+.process-step:last-child::before {
+  display: none;
+}
+
+.step-number {
+  display: inline-block;
+  width: 80px;
+  height: 80px;
+  background: var(--primary-gold);
+  color: #000;
+  border-radius: 50%;
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 80px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.step-title {
+  font-size: 1.5rem;
+  color: var(--primary-gold);
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.step-desc {
+  color: #d0d0d0;
+  line-height: 1.6;
+}
+
+/* 表现区域 */
+.ai-performance {
+  padding: 100px 0;
+  background: rgba(10, 10, 20, 0.8);
+}
+
+.performance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.performance-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 30px 20px;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.performance-value {
+  font-size: 2.2rem;
+  color: var(--primary-gold);
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.performance-label {
+  font-size: 1.1rem;
+  color: #e0e0e0;
+  margin-bottom: 5px;
+}
+
+.performance-period {
+  font-size: 0.9rem;
+  color: #b0b0b0;
+}
+
+/* CTA区域 */
+.ai-cta {
+  padding: 100px 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(20, 20, 40, 0.8));
+  text-align: center;
+}
+
+.cta-title {
+  font-size: 2.5rem;
+  color: var(--primary-gold);
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.cta-subtitle {
+  font-size: 1.2rem;
+  color: #e0e0e0;
+  margin-bottom: 40px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-btn {
+  padding: 15px 30px;
+  border: 2px solid var(--primary-gold);
+  border-radius: 25px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 150px;
+}
+
+.cta-btn.primary {
+  background: var(--primary-gold);
+  color: #000;
+}
+
+.cta-btn.primary:hover {
+  background: transparent;
+  color: var(--primary-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+}
+
+.cta-btn.secondary {
+  background: transparent;
+  color: var(--primary-gold);
+}
+
+.cta-btn.secondary:hover {
+  background: var(--primary-gold);
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .ai-hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .ai-hero-subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .ai-hero-stats {
+    gap: 30px;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .features-grid,
+  .process-steps,
+  .performance-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .cta-btn {
+    width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ai-hero-title {
+    font-size: 2rem;
+  }
+  
+  .ai-hero-stats {
+    gap: 20px;
+  }
+  
+  .stat-number {
+    font-size: 1.8rem;
+  }
+  
+  .feature-card,
+  .performance-card {
+    padding: 30px 20px;
+  }
+}
